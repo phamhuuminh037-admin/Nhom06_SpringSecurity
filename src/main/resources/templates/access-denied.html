@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>403 - Không có quyền</title>
+</head>
+<body>
+<section class="panel error-panel">
+    <span class="eyebrow">HTTP 403 Forbidden</span>
+    <h1>Bạn không có quyền truy cập</h1>
+    <p>
+        Tài khoản <strong th:text="${username}"></strong> đã đăng nhập nhưng không có vai trò
+        <strong>ADMIN</strong>.
+    </p>
+    <p>Đây là kiểm soát phía server. Việc nhập URL trực tiếp không thể vượt qua SecurityFilterChain.</p>
+    <a class="button" th:href="@{/user/dashboard}">Về khu vực thành viên</a>
+</section>
+</body>
+</html>

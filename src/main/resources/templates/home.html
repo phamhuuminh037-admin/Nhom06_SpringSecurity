@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<section class="hero">
+    <span class="eyebrow">Authentication + Authorization</span>
+    <h1>Đăng nhập đúng người.<br>Cho phép đúng việc.</h1>
+    <p>
+        Đây là demo Spring Security với hai vai trò <strong>ADMIN</strong> và <strong>USER</strong>.
+        Quyền truy cập được kiểm tra trên server, không chỉ bằng cách ẩn nút giao diện.
+    </p>
+    <div class="actions" sec:authorize="isAnonymous()">
+        <a class="button" th:href="@{/login}">Đăng nhập để thử</a>
+    </div>
+    <div class="notice" sec:authorize="isAuthenticated()">
+        Bạn đã đăng nhập với tài khoản <strong th:text="${username}"></strong>.
+        Hãy thử truy cập trực tiếp <code>/admin/dashboard</code>.
+    </div>
+    <div class="cards">
+        <article>
+            <h2>ADMIN</h2>
+            <p>Truy cập trang thành viên và trang quản trị.</p>
+            <code>admin / Admin@123</code>
+        </article>
+        <article>
+            <h2>USER</h2>
+            <p>Chỉ truy cập trang thành viên, không vào quản trị.</p>
+            <code>user / User@123</code>
+        </article>
+    </div>
+</section>
+</body>
+</html>

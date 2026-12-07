@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Quản trị</title>
+</head>
+<body>
+<section class="panel admin-panel">
+    <span class="eyebrow">ROLE_ADMIN</span>
+    <h1>Bảng điều khiển quản trị</h1>
+    <p>Tài khoản <strong th:text="${username}"></strong> có vai trò ADMIN.</p>
+    <div class="admin-grid">
+        <div><strong>/admin/**</strong><span>Chỉ ADMIN truy cập</span></div>
+        <div><strong>POST /books/**</strong><span>Chỉ ADMIN được ghi dữ liệu</span></div>
+        <div><strong>CSRF</strong><span>Mọi form POST đều có token</span></div>
+    </div>
+    <p><a class="button" th:href="@{/books}">Quản lý sách</a></p>
+</section>
+</body>
+</html>

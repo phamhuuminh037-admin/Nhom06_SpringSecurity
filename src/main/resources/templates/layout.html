@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Spring Security</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <a class="brand" th:href="@{/}">Nhóm 6 • Spring Security</a>
+    <nav>
+        <span sec:authorize="isAuthenticated()">
+            Xin chào, <strong sec:authentication="name"></strong>
+        </span>
+        <a th:href="@{/}">Trang chủ</a>
+        <a sec:authorize="hasAnyRole('ADMIN','USER')" th:href="@{/user/dashboard}">Khu vực thành viên</a>
+        <a sec:authorize="hasAnyRole('ADMIN','USER')" th:href="@{/books}">Sách</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/dashboard}">Quản trị</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+        <form sec:authorize="isAuthenticated()" class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Đăng xuất</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <div th:replace="${content}"></div>
+</main>
+<footer>Demo phục vụ seminar nhóm 6 — mật khẩu chỉ dùng trong môi trường học tập.</footer>
+</body>
+</html>

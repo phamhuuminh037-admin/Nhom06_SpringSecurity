@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Danh sách sách</title>
+</head>
+<body>
+<section class="panel">
+    <span class="eyebrow">GET /books &bull; ADMIN + USER</span>
+    <h1>Danh sách sách</h1>
+    <p class="hint">
+        Nút <strong>Xóa</strong> chỉ hiện với ADMIN. Dù vậy, <code>POST /books/**</code>
+        vẫn được server chặn đối với USER.
+    </p>
+    <table class="data">
+        <thead>
+        <tr><th>ID</th><th>Tên sách</th><th>Giá</th><th sec:authorize="hasRole('ADMIN')"></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.title}">Tên sách</td>
+            <td th:text="${#numbers.formatDecimal(book.price, 0, 'POINT', 0, 'COMMA')} + ' đ'">0 đ</td>
+            <td sec:authorize="hasRole('ADMIN')">
+                <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" class="inline-form">
+                    <button type="submit" class="button danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<section class="panel narrow">
+    <span class="eyebrow">Xác thực người dùng</span>
+    <h1>Đăng nhập</h1>
+    <div class="alert error" th:if="${param.error}">
+        Tên đăng nhập hoặc mật khẩu không đúng.
+    </div>
+    <div class="alert success" th:if="${param.logout}">
+        Đã đăng xuất thành công.
+    </div>
+    <form th:action="@{/login}" method="post" class="stack">
+        <label>
+            Tên đăng nhập
+            <input type="text" name="username" autocomplete="username" autofocus required>
+        </label>
+        <label>
+            Mật khẩu
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="button" type="submit">Đăng nhập</button>
+    </form>
+    <p class="hint">
+        Tài khoản demo: <code>admin / Admin@123</code> hoặc <code>user / User@123</code>.
+    </p>
+</section>
+</body>
+</html>

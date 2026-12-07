@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Khu vực thành viên</title>
+</head>
+<body>
+<section class="panel">
+    <span class="eyebrow">Authenticated</span>
+    <h1>Khu vực thành viên</h1>
+    <p>Tài khoản <strong th:text="${username}"></strong> đã xác thực và có thể xem nội dung này.</p>
+    <div class="success-state">Đăng nhập thành công — đã cấp quyền truy cập trang thành viên.</div>
+</section>
+</body>
+</html>
